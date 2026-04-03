@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelompok Tani Makmur Jaya | Modern</title>
+    <!-- Font Awesome 6 (Ikon) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Font Modern: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="https://images.unsplash.com/photo-1623691307892-d6de6dfb2a8a?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    />
+    <style>
+      /* ----- RESET & VARIABEL ----- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #1f4b1a; /* hijau lebih segar */
+        --secondary: #7cb342; /* hijau muda */
+        --accent: #f9a825; /* kuning hangat */
+        --light: #f8faf8;
+        --dark: #1e2a1e;
+        --glass: rgba(255, 255, 255, 0.1);
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        --font-sans:
+          "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--light);
+        color: var(--dark);
+        line-height: 1.6;
+      }
+
+      /* ----- NAVBAR MODERN (transparan -> solid) ----- */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 10%;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        transition:
+          background 0.3s ease,
+          padding 0.3s ease,
+          box-shadow 0.3s ease,
+          backdrop-filter 0.3s ease;
+        backdrop-filter: blur(0);
+        background: transparent; /* awal transparan */
+      }
+
+      /* kelas scrolled akan ditambahkan oleh js */
+      nav.scrolled {
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 6px 18px rgba(0, 40, 0, 0.08);
+        padding: 0.9rem 10%;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: white; /* putih agar kontras di hero */
+        transition: color 0.2s;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      .logo span {
+        color: var(--accent);
+        font-weight: 800;
+      }
+
+      nav.scrolled .logo {
+        color: var(--primary); /* berubah saat scroll */
+        text-shadow: none;
+      }
+
+      nav.scrolled .logo span {
+        color: var(--secondary);
+      }
+
+      /* ---- navigasi link desktop ---- */
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .nav-links li a {
+        text-decoration: none;
+        font-weight: 500;
+        color: white;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+        transition: color 0.2s;
+        font-size: 1.1rem;
+      }
+
+      nav.scrolled .nav-links li a {
+        color: var(--dark);
+        text-shadow: none;
+      }
+
+      .nav-links li a:hover {
+        color: var(--accent);
+      }
+
+      /* TOMBOL LOGIN */
+      .btn-login {
+        background: var(--accent);
+        color: var(--dark) !important;
+        padding: 0.5rem 1.8rem;
+        border-radius: 40px;
+        font-weight: 700;
+        transition: all 0.2s;
+        text-shadow: none !important;
+        border: 2px solid transparent;
+      }
+
+      .btn-login:hover {
+        background: #e09610;
+        transform: scale(1.05);
+        color: #000 !important;
+      }
+
+      nav.scrolled .btn-login {
+        background: var(--secondary);
+        color: white !important;
+      }
+      nav.scrolled .btn-login:hover {
+        background: var(--primary);
+      }
+
+      /* --- HAMBURGER (muncul di mobile) --- */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+        z-index: 1100;
+      }
+
+      .hamburger span {
+        width: 28px;
+        height: 3px;
+        background-color: white;
+        margin: 4px 0;
+        border-radius: 6px;
+        transition: 0.3s;
+      }
+
+      nav.scrolled .hamburger span {
+        background-color: var(--dark); /* gelap saat scroll */
+      }
+
+      /* mobile menu overlay - dimodifikasi agar tidak full screen */
+      .mobile-menu {
+        display: flex;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.9);
+        width: 85%;
+        max-width: 400px;
+        max-height: 80vh;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1050;
+        list-style: none;
+        border-radius: 40px;
+        padding: 40px 20px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease,
+          visibility 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .mobile-menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .mobile-menu li {
+        margin: 1.2rem 0;
+        width: 100%;
+        text-align: center;
+      }
+
+      .mobile-menu li a {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--primary);
+        text-decoration: none;
+        display: block;
+        padding: 0.5rem;
+        border-radius: 40px;
+        transition: 0.2s;
+      }
+
+      .mobile-menu li a:hover {
+        background: var(--accent);
+        color: white;
+      }
+
+      /* tombol login di mobile */
+      .mobile-login-btn {
+        background: var(--accent);
+        padding: 0.8rem 2rem;
+        border-radius: 40px;
+        color: var(--dark);
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-top: 10px;
+        display: inline-block;
+        border: 2px solid transparent;
+        width: auto;
+        min-width: 180px;
+      }
+      .mobile-login-btn:hover {
+        background: var(--secondary);
+        color: white;
+      }
+
+      .close-menu {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 2.5rem;
+        cursor: pointer;
+        color: var(--dark);
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.05);
+        transition: 0.2s;
+        place-items: center; /* center horizontal & vertical */
+        padding-bottom: 13px;
+      }
+      .close-menu:hover {
+        background: var(--accent);
+        color: white;
+      }
+
+      /* overlay latar belakang gelap saat menu aktif */
+      .menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(3px);
+        z-index: 1040;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s;
+      }
+      .menu-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* ----- HERO SECTION ----- */
+      .hero {
+        height: 100vh;
+        background:
+          linear-gradient(rgba(0, 30, 0, 0.5), rgba(0, 20, 0, 0.5)),
+          url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80")
+            center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        padding: 0 1.5rem;
+      }
+
+      .hero-content h1 {
+        font-size: clamp(2.5rem, 8vw, 4.2rem);
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 1.2rem;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+
+      .hero-content p {
+        font-size: 1.3rem;
+        max-width: 700px;
+        margin: 0 auto 2.5rem;
+        opacity: 0.95;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      }
+
+      .btn {
+        padding: 1rem 2.8rem;
+        background: var(--secondary);
+        color: white;
+        text-decoration: none;
+        border-radius: 60px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 18px rgba(124, 179, 66, 0.3);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 2px solid transparent;
+      }
+
+      .btn:hover {
+        background: var(--primary);
+        transform: scale(1.03);
+        box-shadow: 0 12px 24px rgba(31, 75, 26, 0.4);
+      }
+
+      .btn i {
+        font-size: 1.3rem;
+      }
+
+      /* ----- SEKSI UMUM ----- */
+      .section {
+        padding: 100px 10%;
+        text-align: center;
+      }
+
+      .section h2 {
+        font-size: 2.7rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 3.5rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section h2::after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: var(--accent);
+        margin: 15px auto 0;
+        border-radius: 4px;
+      }
+
+      /* grid produk dengan 10 item */
+      .produk-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr); /* 5 kolom di desktop */
+        gap: 25px;
+        margin-top: 2rem;
+      }
+
+      @media (max-width: 1200px) {
+        .produk-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      @media (max-width: 992px) {
+        .produk-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .produk-grid {
+          grid-template-columns: repeat(2, 1fr); /* 2 kolom di HP */
+          gap: 15px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .produk-grid {
+          gap: 10px;
+        }
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        border: 1px solid rgba(0, 0, 0, 0.02);
+        text-align: left;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 40px -12px rgba(46, 87, 32, 0.3);
+      }
+
+      .produk-img {
+        height: 180px;
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .produk-info {
+        padding: 20px 18px 25px;
+      }
+
+      .produk-info h3 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+        color: var(--primary);
+      }
+
+      .produk-info p {
+        font-size: 1rem;
+        color: #4a5e4a;
+        margin-bottom: 15px;
+        display: -webkit-box;
+        /* -webkit-line-clamp: 2; */
+        -webkit-box-orient: vertical;
+        /* overflow: hidden; */
+      }
+
+      .harga-produk {
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--secondary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .harga-produk small {
+        font-size: 0.7rem;
+        color: #999;
+        text-decoration: line-through;
+        margin-left: auto;
+      }
+
+      /* ----- FOOTER DENGAN MAPS & INFO LENGKAP ----- */
+      footer {
+        background: var(--primary);
+        color: white;
+        padding: 70px 10% 30px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        text-align: left;
+        align-items: start;
+      }
+
+      .footer-info h3,
+      .footer-map h3 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+      }
+
+      .footer-info p {
+        margin: 15px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.1rem;
+      }
+
+      .footer-info i {
+        font-size: 1.8rem;
+        width: 35px;
+        color: var(--accent);
+      }
+
+      .socials {
+        margin: 30px 0 20px;
+      }
+
+      .socials a {
+        color: white;
+        font-size: 2rem;
+        margin-right: 25px;
+        transition: 0.2s;
+      }
+
+      .socials a:hover {
+        color: var(--accent);
+        transform: translateY(-3px);
+      }
+
+      /* embedded map responsif */
+      .map-container {
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        height: 230px;
+        width: 100%;
+        background: #ddd;
+      }
+
+      .map-container iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .copyright {
+        margin-top: 50px;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 30px;
+        opacity: 0.8;
+      }
+
+      /* ----- RESPONSIVE (MOBILE) ----- */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        nav {
+          padding: 1.2rem 7%;
+        }
+
+        nav.scrolled {
+          padding: 0.8rem 7%;
+        }
+
+        .hero-content h1 {
+          font-size: 2.4rem;
+        }
+
+        .btn {
+          padding: 0.9rem 2rem;
+        }
+
+        .section {
+          padding: 70px 5%;
+        }
+
+        .section h2 {
+          font-size: 2.2rem;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .footer-map .map-container {
+          height: 200px;
+        }
+
+        .logo {
+          font-size: 1.6rem;
+        }
+      }
+
+      /* animasi card (observer) awal */
+      .card {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.5s ease-out,
+          transform 0.5s ease-out;
+      }
+
+      .card.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Overlay untuk menu mobile -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- NAVBAR MODERN -->
+    <nav id="navbar">
+      <div class="logo">Tani<span>Makmur</span></div>
+
+      <!-- Desktop Menu (termasuk tombol login) -->
+      <ul class="nav-links">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#keunggulan">Keunggulan</a></li>
+        <li><a href="#produk">Hasil Panen</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+        <li>
+          <a href="login.html" class="btn-login"
+            ><i class="fas fa-user"></i> Login</a
+          >
+        </li>
+      </ul>
+
+      <!-- Hamburger Button -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay (tidak full screen) -->
+    <ul class="mobile-menu" id="mobileMenu">
+      <span class="close-menu" id="closeMenu">&times;</span>
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#keunggulan">Keunggulan</a></li>
+      <li><a href="#produk">Hasil Panen</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+      <li>
+        <a href="#" class="mobile-login-btn"
+          ><i class="fas fa-user"></i> Login</a
+        >
+      </li>
+    </ul>
+
+    <!-- HERO -->
+    <header id="home" class="hero">
+      <div class="hero-content">
+        <h1>Padi Unggul, <br />Petani Makmur.</h1>
+        <p>
+          Menghasilkan beras organik kualitas premium langsung dari persawahan
+          desa kami.
+        </p>
+        <a href="https://wa.me/62895377380774" class="btn"
+          ><i class="fab fa-whatsapp"></i> Pesan Beras Sekarang</a
+        >
+      </div>
+    </header>
+
+    <!-- KEUNGGULAN -->
+    <section id="keunggulan" class="section">
+      <h2>Mengapa Memilih Kami?</h2>
+      <div
+        class="grid"
+        style="
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          display: grid;
+          gap: 40px;
+        "
+      >
+        <div class="card" style="padding: 45px 30px; text-align: center">
+          <i class="fas fa-water"></i>
+          <h3>Irigasi Modern</h3>
+          <p>
+            Sistem pengairan yang efisien untuk menjaga kelembapan sawah
+            sepanjang musim.
+          </p>
+        </div>
+        <div class="card" style="padding: 45px 30px; text-align: center">
+          <i class="fas fa-seedling"></i>
+          <h3>Bibit Pilihan</h3>
+          <p>
+            Penggunaan bibit bersertifikat untuk hasil panen yang maksimal dan
+            tahan penyakit.
+          </p>
+        </div>
+        <div class="card" style="padding: 45px 30px; text-align: center">
+          <i class="fas fa-award"></i>
+          <h3>Kualitas Premium</h3>
+          <p>
+            Proses penggilingan modern menghasilkan beras yang bersih, putih,
+            dan pulen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFIL KELOMPOK (hero profil tambahan) -->
+    <section
+      class="hero-profil"
+      style="
+        background: linear-gradient(145deg, #e2f0da, #cde0c1);
+        border-radius: 2rem;
+        max-width: 1200px;
+        margin: 0 auto 3rem;
+        padding: 3rem 2.5rem;
+      "
+    >
+      <div
+        style="display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem"
+      >
+        <div style="flex: 1 1 300px">
+          <h1
+            style="
+              font-size: 2.8rem;
+              font-weight: 800;
+              color: var(--primary);
+              line-height: 1.2;
+              margin-bottom: 1rem;
+            "
+          >
+            Kelompok Tani Padi "Tani Makmur"
+          </h1>
+          <p style="font-size: 1.2rem; color: #1e3a2e; margin-bottom: 2rem">
+            Berkah dari sawah, kesejahteraan petani. Kami adalah gabungan petani
+            padi organik dari desa Sumberejo yang berkomitmen pada pertanian
+            berkelanjutan.
+          </p>
+          <a
+            href="#produk"
+            class="btn-kelompok"
+            style="
+              background: var(--primary);
+              color: white;
+              padding: 0.9rem 2.2rem;
+              border-radius: 3rem;
+              font-weight: 600;
+              text-decoration: none;
+              display: inline-block;
+            "
+            ><i class="fas fa-arrow-right"></i> Lihat produk unggulan</a
+          >
+        </div>
+        <div
+          style="
+            flex: 1 1 280px;
+            background-image: url(https://images.unsplash.com/photo-1586002248347-27cf224d8a51?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D;);
+            min-height: 280px;
+            border-radius: 2rem;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 20px 25px -12px #385a3f;
+          "
+        ></div>
+      </div>
+    </section>
+
+    <!-- PRODUK (Hasil Panen) - 10 produk dengan gambar Unsplash -->
+    <section id="produk" class="section">
+      <h2>Hasil Panen Pilihan</h2>
+      <div class="produk-grid">
+        <!-- Produk 1 -->
+        <div class="card">
+          <div
+            class="produk-img"
+            style="
+              background-image: url(&quot;https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=2070&auto=format&fit=crop&quot;);
+            "
+          ></div>
+          <div class="produk-info">
+            <h3>Beras Putih Organik</h3>
+            <p>Kaya serat, ditanam secara alami di lereng gunung.</p>
+            <div class="harga-produk">Rp 18.000 <small>Rp 22.000</small></div>
+          </div>
+        </div>
+        <!-- Produk 2 -->
+        <div class="card">
+          <div
+            class="produk-img"
+            style="
+              background-image: url(https://images.unsplash.com/photo-1613728913341-8f29b02b8253?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+            "
+          ></div>
+          <div class="produk-info">
+            <h3>Beras Merah Premium</h3>
+            <p>Pulen dan wangi, cocok untuk konsumsi harian.</p>
+            <div class="harga-produk">Rp 15.000 <small>Rp 17.500</small></div>
+          </div>
+        </div>
+        <!-- Produk 3 -->
+        <div class="card">
+          <div
+            class="produk-img"
+            style="
+              background-image: url(https://images.unsplash.com/photo-1502825868325-37569f642e95?q=80&w=869&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+            "
+          ></div>
+          <div class="produk-info">
+            <h3>Beras Hitam Super</h3>
+            <p>Antioksidan tinggi, langka dan eksklusif.</p>
+            <div class="harga-produk">Rp 28.000 <small>Rp 32.000</small></div>
+          </div>
+        </div>
+        <!-- Produk 4 -->
+        <div class="card">
+          <div
+            class="produk-img"
+            style="
+              background-image: url(https://images.unsplash.com/photo-1686820740687-426a7b9b2043?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+            "
+          ></div>
+          <div class="produk-info">
+            <h3>Jasmin Wangi</h3>
+            <p>Aroma alami melati, pulen dan lembut.</p>
+            <div class="harga-produk">Rp 21.000 <small>Rp 25.000</small></div>
+          </div>
+        </div>
+        <!-- Produk 5 -->
+        <div class="card">
+          <div
+            class="produk-img"
+            style="
+              background-image: url(https://images.unsplash.com/photo-1502825868325-37569f642e95?q=80&w=869&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+            "
+          ></div>
+          <div class="produk-info">
+            <h3>Beras Ketan Hitam</h3>
+            <p>Untuk tape dan kue tradisional, pulen legit.</p>
+            <div class="harga-produk">Rp 19.000 <small>Rp 23.000</small></div>
+          </div>
+        </div>
+        <!-- Produk 6 -->
+        <div class="card">
+          <div
+            class="produk-img"
+            style="
+              background-image: url(https://images.unsplash.com/photo-1623691307892-d6de6dfb2a8a?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+            "
+          ></div>
+          <div class="produk-info">
+            <h3>Beras Organik Setra</h3>
+            <p>Varietas unggul dengan tekstur lembut.</p>
+            <div class="harga-produk">Rp 16.500 <small>Rp 19.000</small></div>
+          </div>
+        </div>
+        <!-- Produk 7 -->
+        <div class="card">
+          <div
+            class="produk-img"
+            style="
+              background-image: url(https://images.unsplash.com/photo-1643622357625-c013987d90e7?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+            "
+          ></div>
+          <div class="produk-info">
+            <h3>Beras Rojolele</h3>
+            <p>Pulen terkenal dari Delanggu, asli.</p>
+            <div class="harga-produk">Rp 17.000 <small>Rp 20.000</small></div>
+          </div>
+        </div>
+        <!-- Produk 8 -->
+        <div class="card">
+          <div
+            class="produk-img"
+            style="
+              background-image: url(https://images.unsplash.com/photo-1613758235256-43a7bdc21d82?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+            "
+          ></div>
+          <div class="produk-info">
+            <h3>Beras Cianjur</h3>
+            <p>Wanginya khas, pulen dan enak.</p>
+            <div class="harga-produk">Rp 16.000 <small>Rp 18.500</small></div>
+          </div>
+        </div>
+        <!-- Produk 9 -->
+        <div class="card">
+          <div
+            class="produk-img"
+            style="
+              background-image: url(https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+            "
+          ></div>
+          <div class="produk-info">
+            <h3>Beras Pandan Wangi</h3>
+            <p>Aroma pandan alami, pulen sempurna.</p>
+            <div class="harga-produk">Rp 20.000 <small>Rp 24.000</small></div>
+          </div>
+        </div>
+        <!-- Produk 10 -->
+        <div class="card">
+          <div
+            class="produk-img"
+            style="
+              background-image: url(https://images.unsplash.com/photo-1686820740687-426a7b9b2043?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+            "
+          ></div>
+          <div class="produk-info">
+            <h3>Beras Ketan Putih</h3>
+            <p>Untuk lemang, ketan, dan jajanan pasar.</p>
+            <div class="harga-produk">Rp 14.000 <small>Rp 16.500</small></div>
+          </div>
+        </div>
+      </div>
+      <p
+        style="
+          text-align: right;
+          margin-top: 2rem;
+          font-style: italic;
+          opacity: 0.8;
+        "
+      >
+        *harga per kg, tersedia kemasan 5kg & 10kg
+      </p>
+    </section>
+
+    <!-- FOOTER DENGAN MAPS -->
+    <footer id="kontak">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <h3>Kelompok Tani Makmur Jaya</h3>
+          <p>
+            <i class="fas fa-map-pin"></i> Jl. Persawahan No. 12, Desa Subur
+            Makmur, Jawa Tengah 55612
+          </p>
+          <p><i class="fas fa-phone-alt"></i> +62 812 3456 ****</p>
+          <div class="socials">
+            <a href="#" aria-label="Facebook"
+              ><i class="fab fa-facebook"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" aria-label="Youtube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-map">
+          <h3>Lokasi Sawah Kami</h3>
+          <!-- Embedded Google Maps -->
+          <div class="map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.3548534427613!2d110.4123456789!3d-7.523456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a123456789abc%3A0x1a2b3c4d5e6f7a8b!2sPersawahan%20Desa%20Subur%20Makmur!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+          <p style="margin-top: 12px">
+            <i class="fas fa-road"></i> Open daily 06.00 - 18.00, silakan
+            berkunjung!
+          </p>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>
+          &copy; 2026 Kelompok Tani Makmur Jaya. Dinas Pertanian Provinsi Jawa
+          Tengah.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const navbar = document.getElementById("navbar");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const hamburger = document.getElementById("hamburgerBtn");
+        const closeBtn = document.getElementById("closeMenu");
+        const overlay = document.getElementById("menuOverlay");
+        const menuLinks = mobileMenu.querySelectorAll("a");
+
+        function updateNavbarOnScroll() {
+          if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+          } else {
+            navbar.classList.remove("scrolled");
+          }
+        }
+        window.addEventListener("scroll", updateNavbarOnScroll);
+        updateNavbarOnScroll();
+
+        function openMobileMenu() {
+          mobileMenu.classList.add("active");
+          overlay.classList.add("active");
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeMobileMenu() {
+          mobileMenu.classList.remove("active");
+          overlay.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+
+        hamburger.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openMobileMenu();
+        });
+
+        closeBtn.addEventListener("click", closeMobileMenu);
+        overlay.addEventListener("click", closeMobileMenu);
+
+        menuLinks.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            const targetId = this.getAttribute("href");
+
+            if (targetId && targetId.startsWith("#") && targetId !== "#") {
+              e.preventDefault();
+              const targetEl = document.querySelector(targetId);
+              if (targetEl) {
+                window.scrollTo({
+                  top: targetEl.offsetTop - 80,
+                  behavior: "smooth",
+                });
+              }
+            }
+            closeMobileMenu();
+          });
+        });
+
+        // observer untuk card animation
+        const cards = document.querySelectorAll(".card");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: "20px" },
+        );
+        cards.forEach((card) => observer.observe(card));
+
+        // smooth scroll untuk desktop
+        document.querySelectorAll('.nav-links a[href^="#"]').forEach((link) => {
+          link.addEventListener("click", function (e) {
+            const href = this.getAttribute("href");
+            if (href !== "#") {
+              e.preventDefault();
+              const target = document.querySelector(href);
+              if (target) {
+                window.scrollTo({
+                  top: target.offsetTop - 70,
+                  behavior: "smooth",
+                });
+              }
+            }
+          });
+        });
+
+        window.closeMobileMenu = closeMobileMenu;
+      })();
+    </script>
+  </body>
+</html>
